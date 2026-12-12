@@ -129,8 +129,10 @@ for (const e of index.exams) {
   // ── 1問1ページ ──
   withEx.forEach((q, i) => {
     const x = ex[q.id];
-    const title = `第${e.exam}回 作業療法士国家試験 ${q.session} 問${q.no} 解答・解説｜OT国試ノート`;
-    const description = `第${e.exam}回(${e.year}年)作業療法士国家試験 ${q.session}${q.no}の正解と解説。${plain(q.stem, 70)}`;
+    // 受験生は問題文をそのまま検索するので、タイトルと説明文の先頭に問題文を置く
+    const lead = (q.caseText ? q.caseText + " " : "") + q.stem;
+    const title = `${plain(lead, 30)}｜第${e.exam}回 作業療法士国試 ${q.session}${q.no} 解答・解説`;
+    const description = `${plain(lead, 80)} 第${e.exam}回(${e.year}年)作業療法士国家試験 ${q.session}${q.no}の正解と、現役作業療法士の解説。`;
     const path = `kakomon/${e.exam}/${fileOf(q)}`;
     if (x.reviewed) indexable.push(path);
     const imgs = [q.image, ...(q.bessatsu ?? [])].filter(Boolean);
